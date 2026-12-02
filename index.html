@@ -1,43 +1,46 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ذكاء اصطناعي على GitHub Pages</title>
-  <style>
-    body { font-family: Tahoma, sans-serif; max-width: 650px; margin: 40px auto; background: #0f172a; color: #f8fafc; padding: 0 15px; }
-    textarea { width: 100%; height: 100px; padding: 10px; border-radius: 8px; border: none; font-size: 15px; }
-    button { margin-top: 10px; padding: 10px 20px; background: #10b981; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
-    #output { margin-top: 20px; padding: 15px; background: #1e293b; border-radius: 8px; line-height: 1.6; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعد الويب الذكي</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h2>مساعد ذكي داخل المتصفح (GitHub Pages)</h2>
-  <textarea id="inputText" placeholder="اكتب نصاً بالإنجليزية لتصنيف مشاعره..."></textarea>
-  <button id="runBtn">تحليل</button>
-  <div id="output">النتيجة ستظهر هنا...</div>
+  <div class="app-container">
+    <header class="top-bar">
+      <div>
+        <h1 id="appTitle">المساعد الذكي للبحث في الويب</h1>
+        <p id="appSubtitle">اكتب سؤالك وسيجمع لك معلومات من مصادر الويب ويعرضها</p>
+      </div>
+      <div class="lang-box">
+        <label for="langSelect" id="langLabel">اللغة:</label>
+        <select id="langSelect" aria-label="اختر اللغة">
+          <option value="ar" selected>العربية</option>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </header>
 
-  <script type="module">
-    import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0";
+    <main id="chatBox" class="chat-box">
+      <div class="message ai-msg">
+        <div class="bubble">مرحباً! اكتب أي موضوع أو سؤال وسأبحث لك عن معلومات من مصادر مفتوحة على الويب.</div>
+      </div>
+    </main>
 
-    const btn = document.getElementById("runBtn");
-    const output = document.getElementById("output");
-    let classifier = null;
+    <form id="chatForm" class="input-area">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="اكتب سؤالك هنا..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="sendBtn">إرسال</button>
+    </form>
+  </div>
 
-    btn.addEventListener("click", async () => {
-      const text = document.getElementById("inputText").value.trim();
-      if (!text) return;
-
-      btn.disabled = true;
-      if (!classifier) {
-        output.innerText = "يتم تحميل النموذج لأول مرة في المتصفح...";
-        classifier = await pipeline("sentiment-analysis");
-      }
-
-      const res = await classifier(text);
-      output.innerText = `التصنيف: ${res[0].label} — الدقة: ${(res[0].score * 100).toFixed(1)}%`;
-      btn.disabled = false;
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
