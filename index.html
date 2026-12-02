@@ -3,42 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مساعد الويب الذكي</title>
+  <title>المساعد الذكي العفوي</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-container">
     <header class="top-bar">
       <div>
-        <h1 id="appTitle">المساعد الذكي للبحث في الويب</h1>
-        <p id="appSubtitle">اكتب سؤالك وسيجمع لك معلومات من مصادر الويب ويعرضها</p>
+        <h1 id="appTitle">المساعد الذكي العفوي</h1>
+        <p id="appSubtitle">هضر معايا بعفوية أو سولني على أي حاجة في الويب!</p>
       </div>
-      <div class="lang-box">
-        <label for="langSelect" id="langLabel">اللغة:</label>
-        <select id="langSelect" aria-label="اختر اللغة">
-          <option value="ar" selected>العربية</option>
-          <option value="fr">Français</option>
-          <option value="en">English</option>
-        </select>
+      <div class="controls-box">
+        <div class="lang-box">
+          <label for="langSelect" id="langLabel">اللغة:</label>
+          <select id="langSelect" aria-label="اختر اللغة">
+            <option value="ar" selected>العربية</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <button type="button" id="clearBtn" class="clear-btn">مسح الدردشة</button>
       </div>
     </header>
 
-    <main id="chatBox" class="chat-box">
-      <div class="message ai-msg">
-        <div class="bubble">مرحباً! اكتب أي موضوع أو سؤال وسأبحث لك عن معلومات من مصادر مفتوحة على الويب.</div>
-      </div>
-    </main>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="نوع التحدث">
+        <h2 id="modeHeading">نوع التحدث</h2>
+        <div class="mode-list" id="modeList">
+          <button type="button" class="mode-btn active" data-mode="auto">
+            <span class="mode-icon">✨</span>
+            <span class="mode-text" data-i18n="modeAuto">تلقائي ذكي</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="joke">
+            <span class="mode-icon">😂</span>
+            <span class="mode-text" data-i18n="modeJoke">مزاح وضحك</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="chat">
+            <span class="mode-icon">💬</span>
+            <span class="mode-text" data-i18n="modeChat">دردشة عفوية</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="search">
+            <span class="mode-icon">🔎</span>
+            <span class="mode-text" data-i18n="modeSearch">بحث ومعلومات</span>
+          </button>
+        </div>
+        <p class="mode-hint" id="modeHint">يختار الأسلوب المناسب تلقائياً حسب كلامك.</p>
+      </aside>
 
-    <form id="chatForm" class="input-area">
-      <input
-        type="text"
-        id="userInput"
-        placeholder="اكتب سؤالك هنا..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit" id="sendBtn">إرسال</button>
-    </form>
+      <div class="chat-column">
+        <main id="chatBox" class="chat-box"></main>
+
+        <form id="chatForm" class="input-area">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="كتب هنا... سولني ولا غير هضر معايا 😄"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="sendBtn">إرسال</button>
+        </form>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
